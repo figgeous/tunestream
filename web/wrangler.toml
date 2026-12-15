@@ -1,0 +1,24 @@
+name = "tunestream"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tunestream"
+database_id = "d656e81c-2731-4ac2-ae5a-ff1fbd5d9e82"
+
+# Share writes (POST/PUT/DELETE /api/shares) per client network, per Cloudflare location. period must be 10 or 60.
+# A phone sends one or two requests per share tap; ten a minute covers a pub full of phones behind one address.
+[[ratelimits]]
+name = "SHARE_WRITES"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[observability]
+enabled = true
+
+[assets]
+directory = "public"

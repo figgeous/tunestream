@@ -1,0 +1,15 @@
+[package]
+name = "tunestream-core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+folkfriend = { path = "../vendor/folkfriend/rust", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+jni = "0.21"
+rayon = "1.5"
+rustfft = "6.0.1"

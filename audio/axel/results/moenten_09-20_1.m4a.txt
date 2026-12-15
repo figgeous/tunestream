@@ -1,0 +1,21 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/moenten_09-20_1.m4a
+  (unlabelled)                         never
+  ? woman of the house, the [321]        58s   (announced, not in the file name)
+  ? mother's delight [257]              900s   (announced, not in the file name)
+  ? james murray's [7089]               988s   (announced, not in the file name)
+  ? turnpike gate, the [3147]          1080s   (announced, not in the file name)
+  ? dash to portobello, the [533]      1116s   (announced, not in the file name)
+  ? miss monaghan [471]                1414s   (announced, not in the file name)
+  ? bucks of oranmore, the [2]         1580s   (announced, not in the file name)
+  ? kimmel's [8917]                    1812s   (announced, not in the file name)
+  ? sergeant early's dream [1651]      2122s   (announced, not in the file name)
+  ? white fairy [17205]                2294s   (announced, not in the file name)
+  ? colonel rodgers' favourite [311]   2682s   (announced, not in the file name)
+  ? flags of dublin, the [2527]        2904s   (announced, not in the file name)
+  ? captain kelly [3059]               3244s   (announced, not in the file name)
+  ? turnpike gate, the [3147]          3330s   (announced, not in the file name)
+  ? killavil fancy, the [576]          3348s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 15 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 15 false announcements

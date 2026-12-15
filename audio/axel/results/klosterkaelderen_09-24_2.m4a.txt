@@ -1,0 +1,18 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_09-24_2.m4a
+  (unlabelled)                         never
+  ? limestone rock, the [1619]           12s   (announced, not in the file name)
+  ? eddie moloney's favourite [323]      98s   (announced, not in the file name)
+  ? john stenson's [1163]               126s   (announced, not in the file name)
+  ? humours of tulla, the [141]         320s   (announced, not in the file name)
+  ? saint anne's [103]                  382s   (announced, not in the file name)
+  ? toss the feathers [113]             498s   (announced, not in the file name)
+  ? miss wedderburn's [6992]            702s   (announced, not in the file name)
+  ? old maids of galway, the [976]      712s   (announced, not in the file name)
+  ? green mountain, the [166]           788s   (announced, not in the file name)
+  ? beauty spot, the [1270]             996s   (announced, not in the file name)
+  ? ballydesmond, the [238]            1080s   (announced, not in the file name)
+  ? ballydesmond, the [24555]          1200s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 12 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 12 false announcements

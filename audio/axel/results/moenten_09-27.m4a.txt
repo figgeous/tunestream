@@ -1,0 +1,27 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/moenten_09-27.m4a
+  (unlabelled)                         never
+  ? bank of ireland, the [320]           28s   (announced, not in the file name)
+  ? shaskeen, the [615]                 138s   (announced, not in the file name)
+  ? ships are sailing, the [543]        380s   (announced, not in the file name)
+  ? old blackthorn, the [720]           494s   (announced, not in the file name)
+  ? morning dew, the [69]               562s   (announced, not in the file name)
+  ? mountain dew [9828]                 568s   (announced, not in the file name)
+  ? morning dew, the [69]               580s   (announced, not in the file name)
+  ? mountain dew [9828]                 586s   (announced, not in the file name)
+  ? morning dew, the [69]               598s   (announced, not in the file name)
+  ? mountain dew [9828]                 602s   (announced, not in the file name)
+  ? echo, the [21492]                   956s   (announced, not in the file name)
+  ? saint ruth's bush [633]            1046s   (announced, not in the file name)
+  ? buckley's fancy [969]              1118s   (announced, not in the file name)
+  ? bride's favourite, the [3746]      1350s   (announced, not in the file name)
+  ? leitrim fancy, the [467]           1488s   (announced, not in the file name)
+  ? sean hayes' [3462]                 1666s   (announced, not in the file name)
+  ? jimmy duffy's [1924]               1794s   (announced, not in the file name)
+  ? we won't go home till morning [3887]   1996s   (announced, not in the file name)
+  ? dalaigh's [7531]                   2076s   (announced, not in the file name)
+  ? an dara pholca dáiligh [21852]     2208s   (announced, not in the file name)
+  ? morning lark, the [2060]           2490s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 21 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 21 false announcements

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark on its own (same paths as ic_launcher_foreground, unscaled), tinted where it is drawn. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group android:rotation="0" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M50,18 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    </group>
+    <group android:rotation="60" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M46,28 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M51,28 V8"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M51,8 C62,10 63,19 58,23 C61,17 58,13 51,13.5 Z M51,15 C62,17 63,26 58,30 C61,24 58,20 51,20.5 Z"/>
+    </group>
+    <group android:rotation="120" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M50,18 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    </group>
+    <group android:rotation="180" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M46,28 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M51,28 V8"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M51,8 C62,10 63,19 58,23 C61,17 58,13 51,13.5 Z M51,15 C62,17 63,26 58,30 C61,24 58,20 51,20.5 Z"/>
+    </group>
+    <group android:rotation="240" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M50,18 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    </group>
+    <group android:rotation="300" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFF" android:pathData="M46,28 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M51,28 V8"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M51,8 C62,10 63,19 58,23 C61,17 58,13 51,13.5 Z M51,15 C62,17 63,26 58,30 C61,24 58,20 51,20.5 Z"/>
+    </group>
+</vector>

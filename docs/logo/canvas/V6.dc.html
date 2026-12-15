@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2f Crossed instruments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</helmet>
+<div style="width: 320px; height: 360px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #FFFFFF; color: #171717">
+<div style="width: 200px; height: 200px; border-radius: 44px; background: #0A0A0A; display: flex; align-items: center; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="Fiddle and flute crossed over a bodhran" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="50" cy="50" r="30" stroke="#E5E5E5" stroke-width="4"/>
+<g transform="rotate(45 50 50)">
+<ellipse cx="50" cy="66" rx="9" ry="12" stroke="#E5E5E5"/>
+<path d="M50 54 V14" stroke="#E5E5E5"/>
+</g>
+<g transform="rotate(-45 50 50)">
+<path d="M50 86 V14" stroke="{{accent}}"/>
+<circle cx="50" cy="30" r="2" fill="#0A0A0A" stroke="none"/>
+<circle cx="50" cy="38" r="2" fill="#0A0A0A" stroke="none"/>
+<circle cx="50" cy="46" r="2" fill="#0A0A0A" stroke="none"/>
+</g>
+</svg>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">tunestream</div>
+<div style="font-size: 13px; color: #666666; text-align: center">2f · Fiddle and flute crossed over a bodhrán</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4ADE80","options":["#4ADE80","#F59E0B","#38BDF8","#E5E5E5"]},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#4ADE80' }; }
+}
+</script>
+</body>
+</html>

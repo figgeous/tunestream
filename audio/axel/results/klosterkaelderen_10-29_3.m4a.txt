@@ -1,0 +1,10 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_10-29_3.m4a
+  (unlabelled)                         never
+  ? macleod's farewell [518]            142s   (announced, not in the file name)
+  ? old copperplate, the [410]          400s   (announced, not in the file name)
+  ? new copperplate, the [887]          518s   (announced, not in the file name)
+  ? superfly [9942]                     620s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 4 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 4 false announcements

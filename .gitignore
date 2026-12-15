@@ -1,0 +1,10 @@
+target/
+*.mp3
+*.wav
+.direnv/
+android/app/staged/
+android/.gradle/
+android/**/build/
+android/local.properties
+*.webm
+*.m4a

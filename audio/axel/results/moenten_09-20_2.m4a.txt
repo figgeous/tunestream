@@ -1,0 +1,14 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/moenten_09-20_2.m4a
+  (unlabelled)                         never
+  ? pipe on the hob, the [1049]          10s   (announced, not in the file name)
+  ? bunker hill [207]                   132s   (announced, not in the file name)
+  ? old bush, the [1499]                298s   (announced, not in the file name)
+  ? miss mcleod's [75]                  532s   (announced, not in the file name)
+  ? abbey, the [477]                    676s   (announced, not in the file name)
+  ? road to the glen, the [2805]        830s   (announced, not in the file name)
+  ? jackie donnan's [3305]             1044s   (announced, not in the file name)
+  ? barnacle, the [1908]               1156s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 8 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 8 false announcements

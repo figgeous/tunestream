@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4d Eight round</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</helmet>
+<div style="width: 320px; height: 360px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #FFFFFF; color: #171717">
+<div style="width: 200px; height: 200px; border-radius: 44px; background: #0A0A0A; display: flex; align-items: center; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="Four players and four quavers alternating in a ring" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#E5E5E5">
+<circle cx="50" cy="16" r="7"/>
+<circle cx="50" cy="16" r="7" transform="rotate(90 50 50)"/>
+<circle cx="50" cy="16" r="7" transform="rotate(180 50 50)"/>
+<circle cx="50" cy="16" r="7" transform="rotate(270 50 50)"/>
+</g>
+<g stroke="{{accent}}" fill="{{accent}}">
+<g transform="rotate(45 50 50)"><circle cx="46" cy="24" r="4.5" stroke="none"/><path d="M50 24 V8 q 7 2 6 9" fill="none"/></g>
+<g transform="rotate(135 50 50)"><circle cx="46" cy="24" r="4.5" stroke="none"/><path d="M50 24 V8 q 7 2 6 9" fill="none"/></g>
+<g transform="rotate(225 50 50)"><circle cx="46" cy="24" r="4.5" stroke="none"/><path d="M50 24 V8 q 7 2 6 9" fill="none"/></g>
+<g transform="rotate(315 50 50)"><circle cx="46" cy="24" r="4.5" stroke="none"/><path d="M50 24 V8 q 7 2 6 9" fill="none"/></g>
+</g>
+<circle cx="50" cy="50" r="5" fill="#E5E5E5"/>
+</svg>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">tunestream</div>
+<div style="font-size: 13px; color: #666666; text-align: center">4d · Four and four: a fuller session, a rounder mark</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4ADE80","options":["#4ADE80","#F59E0B","#38BDF8","#E5E5E5"]},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#4ADE80' }; }
+}
+</script>
+</body>
+</html>

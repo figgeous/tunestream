@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS shares (
+  id TEXT PRIMARY KEY,
+  created INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0,
+  token TEXT NOT NULL,
+  json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS label_sheets (
+  id TEXT PRIMARY KEY,
+  json TEXT NOT NULL,
+  updated INTEGER NOT NULL
+);

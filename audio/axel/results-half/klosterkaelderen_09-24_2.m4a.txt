@@ -1,0 +1,18 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_09-24_2.m4a
+  (unlabelled)                         never
+  ? eddie moloney's favourite [323]      98s   (announced, not in the truth)
+  ? john stenson's [1163]               126s   (announced, not in the truth)
+  ? humours of tulla, the [141]         320s   (announced, not in the truth)
+  ? saint anne's [103]                  382s   (announced, not in the truth)
+  ? toss the feathers [113]             498s   (announced, not in the truth)
+  ? old maids of galway, the [976]      712s   (announced, not in the truth)
+  ? green mountain, the [166]           788s   (announced, not in the truth)
+  ? beauty spot, the [1270]             996s   (announced, not in the truth)
+  ? ballydesmond, the [238]            1080s   (announced, not in the truth)
+  ? ballydesmond, the [239]            1236s   (announced, not in the truth)
+  ? ballydesmond, the [24555]          1244s   (announced, not in the truth)
+  ? blackbird, the [4101]              1356s   (announced, not in the truth)
+  -> 0/1 named tunes announced, 0 in order, 12 false announcements, 0 unverified (0 unnamed tunes)
+
+sets: 0/1 tunes announced, 0 in order, 12 false announcements

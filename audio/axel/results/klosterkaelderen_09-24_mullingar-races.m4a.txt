@@ -1,0 +1,10 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_09-24_mullingar-races.m4a
+  (unlabelled)                         never
+  ? crooked road to dublin, the [227]    112s   (announced, not in the file name)
+  ? heather breeze, the [411]           220s   (announced, not in the file name)
+  ? ladies pantalettes, the [2050]      240s   (announced, not in the file name)
+  ? crooked road to dublin, the [227]    318s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 4 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 4 false announcements

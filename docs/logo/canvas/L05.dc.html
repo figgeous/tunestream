@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>05 Scroll</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</helmet>
+<div style="width: 320px; height: 360px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #FFFFFF; color: #171717">
+<div style="width: 200px; height: 200px; border-radius: 44px; background: #0A0A0A; display: flex; align-items: center; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="Fiddle scroll spiral flowing into a wave" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 50 a 6 6 0 0 1 6 6 a 12 12 0 0 1 -12 12 a 18 18 0 0 1 -18 -18 a 24 24 0 0 1 24 -24 a 30 30 0 0 1 30 30" stroke="#E5E5E5"/>
+<path d="M70 56 q 7 -14 14 0 t 14 0" stroke="{{accent}}"/>
+</svg>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">tunestream</div>
+<div style="font-size: 13px; color: #666666; text-align: center">05 · Scroll: a fiddle scroll unwinding into sound</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4ADE80","options":["#4ADE80","#F59E0B","#38BDF8","#E5E5E5"]},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#4ADE80' }; }
+}
+</script>
+</body>
+</html>

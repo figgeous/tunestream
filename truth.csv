@@ -1,0 +1,8 @@
+file,start_sec,tune_ids,name
+audio/irish_tune.mp3,0,176,The Sandymount
+audio/irish_tune.mp3,73,3687,The Four-Leafed Shamrock
+audio/irish_tune.mp3,150,1437|8690|6764,The Ballintore Fancy
+audio/guitar_set.mp3,0,579|391,The Bag of Spuds
+audio/guitar_set.mp3,118,887|410|19120,The Copperplate
+audio/laptop_to_phone.mp3,0,579|391,The Bag of Spuds (phone)
+audio/laptop_to_phone.mp3,140,887|410|19120,The Copperplate (phone)

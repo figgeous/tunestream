@@ -1,0 +1,10 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_10-29_2.m4a
+  (unlabelled)                         never
+  ? wind that shakes the barley, the [116]     70s   (announced, not in the file name)
+  ? willafjord [292]                    126s   (announced, not in the file name)
+  ? hardiman the fiddler [48]           296s   (announced, not in the file name)
+  ? farewell to whisky [1529]           576s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 4 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 4 false announcements

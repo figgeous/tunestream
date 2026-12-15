@@ -1,0 +1,11 @@
+Tune data in this app
+
+folkfriend-non-user-data.json (tune settings and names, built by FolkFriend's app-data project),
+next-tunes.json (which tunes follow which in members' sets) and the list of duplicate tunes
+compiled into the native library contain information from The Session (https://thesession.org),
+which is made available here under the Open Database License (ODbL):
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Source data: https://github.com/adactio/TheSession-data
+How these files are made: https://github.com/figgeous/tunestream (scripts/build-next-tunes.py, dupes.py)
+and https://github.com/TomWyllie/folkfriend-app-data

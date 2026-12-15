@@ -1,0 +1,8 @@
+tune                           start   first   stable       ann  ann_stbl  wrong   hops    dim
+audio/axel/klosterkaelderen_09-24_4.m4a
+  (unlabelled)                         never
+  ? redican's mother [378]               48s   (announced, not in the file name)
+  ? a fig for a kiss [750]               62s   (announced, not in the file name)
+  -> 0/1 tunes announced, 0 in order, 2 false announcements
+
+sets: 0/1 tunes announced, 0 in order, 2 false announcements

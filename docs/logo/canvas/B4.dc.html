@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8d Mint disc</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</helmet>
+<div style="width: 320px; height: 360px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #FFFFFF; color: #171717">
+<div style="width: 200px; height: 200px; border-radius: 100px; background: #DCFCE7; border: 1px solid #BBF7D0; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="8d Mint disc" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#14532D">
+<circle cx="50" cy="18" r="9"/>
+<circle cx="50" cy="18" r="9" transform="rotate(120 50 50)"/>
+<circle cx="50" cy="18" r="9" transform="rotate(240 50 50)"/>
+</g>
+<g stroke="{{accent}}" fill="{{accent}}">
+<g transform="rotate(60 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8 q 9 2 8 11" fill="none"/></g>
+<g transform="rotate(180 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8 q 9 2 8 11" fill="none"/></g>
+<g transform="rotate(300 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8 q 9 2 8 11" fill="none"/></g>
+</g>
+</svg>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">tunestream</div>
+<div style="font-size: 13px; color: #666666; text-align: center">8d · Pale mint disc, deep green players, mid-green notes</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#16A34A","options":["#22C55E","#16A34A","#15803D","#166534","#14532D","#0F766E"]},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#16A34A' }; }
+}
+</script>
+</body>
+</html>

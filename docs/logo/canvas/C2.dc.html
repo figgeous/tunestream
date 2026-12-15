@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>9b Triangle flag</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</helmet>
+<div style="width: 320px; height: 360px; box-sizing: border-box; padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: #FFFFFF; color: #171717">
+<div style="width: 200px; height: 200px; border-radius: 100px; background: #FFFFFF; border: 1px solid #D6D3D1; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="9b Triangle flag" fill="none" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+<g fill="#171717">
+<circle cx="50" cy="18" r="9"/>
+<circle cx="50" cy="18" r="9" transform="rotate(120 50 50)"/>
+<circle cx="50" cy="18" r="9" transform="rotate(240 50 50)"/>
+</g>
+<g stroke="{{accent}}" fill="{{accent}}">
+<g transform="rotate(60 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8" fill="none"/><path d="M51 8 L62 18 L51 21 Z" stroke="none"/></g>
+<g transform="rotate(180 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8" fill="none"/><path d="M51 8 L62 18 L51 21 Z" stroke="none"/></g>
+<g transform="rotate(300 50 50)"><circle cx="46" cy="28" r="5.5" stroke="none"/><path d="M51 28 V8" fill="none"/><path d="M51 8 L62 18 L51 21 Z" stroke="none"/></g>
+</g>
+</svg>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">tunestream</div>
+<div style="font-size: 13px; color: #666666; text-align: center">9b · White · stem with a solid triangular flag</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#15803D","options":["#22C55E","#16A34A","#15803D","#166534","#14532D","#0F766E"]},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#15803D' }; }
+}
+</script>
+</body>
+</html>
