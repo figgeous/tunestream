@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 ./sync-native.sh
 if [ -f ~/.tunestream/play-service-account.json ]; then
   gradle --no-daemon -q publishBundle
-  echo "uploaded versionCode $(git rev-list --count HEAD) to the internal track"
+  echo "uploaded versionCode $((1000 + $(git rev-list --count HEAD))) to the internal track"
 else
   gradle --no-daemon -q bundleRelease
   echo "built app/build/outputs/bundle/release/app-release.aab (no service account, upload it in Play Console)"
