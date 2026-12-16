@@ -90,6 +90,8 @@ test("PUT replaces the list for the right token only", async () => {
   const body = (name) => JSON.stringify({ day: "Sun", tunes: [{ t: "21:06", name }] });
   const made = await (await worker.fetch(new Request("https://x/api/shares", { method: "POST", body: body("a") }), env)).json();
   const id = made.url.split("/").pop();
+  assert.match(rows[id].token, /^[0-9a-f]{64}$/); // the hash is stored, not the token
+  assert.notEqual(rows[id].token, made.token);
   const put = (token, b) => worker.fetch(new Request(`https://x/api/shares/${id}`, { method: "PUT", body: b, headers: { Authorization: `Bearer ${token}` } }), env);
   assert.equal((await put("wrong", body("b"))).status, 404);
   const ok = await put(made.token, body("c"));

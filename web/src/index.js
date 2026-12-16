@@ -57,7 +57,7 @@ async function create(req, env, origin) {
   const share = validate(parse(raw));
   const id = random(10), token = random(32);
   await env.DB.prepare("INSERT INTO shares (id, created, token, json) VALUES (?, ?, ?, ?)")
-    .bind(id, Date.now(), token, JSON.stringify(share)).run();
+    .bind(id, Date.now(), await sha256(token), JSON.stringify(share)).run();
   return json({ url: `${origin}/s/${id}`, token }, 201);
 }
 
@@ -65,13 +65,12 @@ async function replace(req, env, origin, id) {
   const raw = await req.text();
   if (raw.length > MAX_BODY) throw fail(413, "Too large");
   const share = validate(parse(raw));
-  const r = await env.DB.prepare("UPDATE shares SET json = ? WHERE id = ? AND token = ? AND deleted = 0").bind(JSON.stringify(share), id, bearer(req)).run();
+  const r = await env.DB.prepare("UPDATE shares SET json = ? WHERE id = ? AND token = ? AND deleted = 0").bind(JSON.stringify(share), id, await sha256(bearer(req))).run();
   return r.meta.changes ? json({ url: `${origin}/s/${id}` }, 200) : text("Not found", 404);
 }
 
 async function remove(req, env, id) {
-  const token = bearer(req);
-  const r = await env.DB.prepare("UPDATE shares SET deleted = 1, json = '{}' WHERE id = ? AND token = ? AND deleted = 0").bind(id, token).run();
+  const r = await env.DB.prepare("UPDATE shares SET deleted = 1, json = '{}' WHERE id = ? AND token = ? AND deleted = 0").bind(id, await sha256(bearer(req))).run();
   return r.meta.changes ? text("Deleted", 200) : text("Not found", 404);
 }
 
@@ -339,6 +338,8 @@ export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+// D1 holds only the token's hash, so a leaked database can't be used to edit or delete lists.
+const sha256 = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("");
 const bearer = (req) => (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const text = (s, status) => new Response(s, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
