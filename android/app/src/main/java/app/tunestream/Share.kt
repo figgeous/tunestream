@@ -82,30 +82,31 @@ object Share {
         context.getSharedPreferences("shares", Context.MODE_PRIVATE).getString("venue ${entries.minOf { it.epochMillis }}", null)
             ?.let { Venue(it.substringBefore(' ').toInt(), it.substringAfter(' ')) }
 
-    /** Sharing the same session again updates the same page, so a link sent earlier shows the tunes added since. */
-    suspend fun upload(context: Context, entries: List<HistoryEntry>, venue: Venue? = null): String? = withContext(Dispatchers.IO) {
+    /** Sharing the same session again updates the same page, so a link sent earlier shows the tunes added since. onRefused gets the server's reason when it turns the share away (429). */
+    suspend fun upload(context: Context, entries: List<HistoryEntry>, venue: Venue? = null, onRefused: (String) -> Unit = {}): String? = withContext(Dispatchers.IO) {
         val prefs = context.getSharedPreferences("shares", Context.MODE_PRIVATE)
         val session = entries.minOf { it.epochMillis }.toString()
         prefs.edit().putString("venue $session", venue?.let { "${it.id} ${it.name}" }).apply()
         val saved = prefs.getString(session, null)?.split(' ')
         val payload = body(entries, venue)
         if (saved != null) {
-            val (code, url) = request("PUT", "$SERVER/api/shares/${saved[0]}", payload, saved[1])
+            val (code, url) = request("PUT", "$SERVER/api/shares/${saved[0]}", payload, saved[1], onRefused)
             if (url != null) return@withContext url
             if (code != 404) return@withContext null
         }
-        val (_, url) = request("POST", "$SERVER/api/shares", payload) { prefs.edit().putString(session, "${it.getString("url").substringAfterLast('/')} ${it.getString("token")}").apply() }
+        val (_, url) = request("POST", "$SERVER/api/shares", payload, onRefused = onRefused) { prefs.edit().putString(session, "${it.getString("url").substringAfterLast('/')} ${it.getString("token")}").apply() }
         url
     }
 
     /** Response code (0 when the request never got an answer) and the url from a 2xx JSON reply. */
-    private fun request(method: String, url: String, payload: String, token: String? = null, onReply: (JSONObject) -> Unit = {}): Pair<Int, String?> = runCatching {
+    private fun request(method: String, url: String, payload: String, token: String? = null, onRefused: (String) -> Unit = {}, onReply: (JSONObject) -> Unit = {}): Pair<Int, String?> = runCatching {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 15000
         c.requestMethod = method; c.doOutput = true
         c.setRequestProperty("Content-Type", "application/json")
         token?.let { c.setRequestProperty("Authorization", "Bearer $it") }
         c.outputStream.use { it.write(payload.toByteArray()) }
+        if (c.responseCode == 429) onRefused(c.errorStream?.bufferedReader()?.readText()?.take(200) ?: "The share server is busy, try again later")
         if (c.responseCode / 100 != 2) return@runCatching c.responseCode to null
         val reply = JSONObject(c.inputStream.bufferedReader().readText())
         onReply(reply)

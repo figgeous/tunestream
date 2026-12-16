@@ -41,6 +41,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Share
 import android.Manifest
 import android.content.Intent
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.heightIn
@@ -445,7 +446,10 @@ fun HistoryScreen(all: List<HistoryEntry>, onBack: () -> Unit, onClearDay: (List
         SessionPicker(Share.savedVenue(context, entries), onDismiss = { sharing = null }) { venue ->
             sharing = null
             scope.launch {
-                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Tunes heard $label").putExtra(Intent.EXTRA_TEXT, shareText(entries, Share.upload(context, entries, venue), venue))
+                var refused: String? = null
+                val url = Share.upload(context, entries, venue) { refused = it }
+                refused?.let { Toast.makeText(context, "$it. Sharing the list as text.", Toast.LENGTH_LONG).show() }
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Tunes heard $label").putExtra(Intent.EXTRA_TEXT, shareText(entries, url, venue))
                 context.startActivity(Intent.createChooser(send, "Share tune list"))
             }
         }
