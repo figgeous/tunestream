@@ -32,4 +32,17 @@ class HistoryDaysTest {
         assertEquals(midnight - 241 * m, days[0].second.minOf { it.epochMillis })
         assert(shareText(days[0].second).lines()[0].contains(" 21 ")) { shareText(days[0].second) }
     }
+
+    @Test
+    fun homeCardFollowsTheSessionPastMidnight() {
+        val zone = java.time.ZoneId.systemDefault()
+        val midnight = java.time.LocalDate.of(2026, 11, 22).atStartOfDay(zone).toInstant().toEpochMilli()
+        val m = 60_000L
+        val session = listOf(e(midnight + 8 * m), e(midnight + 6 * m), e(midnight - 10 * m), e(midnight - 120 * m))
+        val earlier = listOf(e(midnight - 26 * 60 * m)) // the day before: a separate session
+        assertEquals("Heard today" to session, historyView(session + earlier, now = midnight + 10 * m))
+        assertEquals("Heard today" to session, historyView(session + earlier, now = midnight + 15 * 60 * m)) // 00:06 and 00:08 were today
+        assertEquals("Heard last time" to session, historyView(session + earlier, now = midnight + 24 * 60 * m + 10 * m))
+        assertEquals("Heard today" to emptyList<HistoryEntry>(), historyView(emptyList(), now = midnight))
+    }
 }

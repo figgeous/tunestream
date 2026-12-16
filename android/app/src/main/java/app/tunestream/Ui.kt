@@ -360,13 +360,12 @@ private fun alsoKnownAs(aliases: List<String>): String? {
     return "Also known as $shown" + if (more > 0) " and $more more" else ""
 }
 
-/** Today's tunes under "Heard today"; otherwise the most recent day's under "Heard last time". */
+/** The newest session, as History groups them: "Heard today" while it is today's or still going past midnight, else "Heard last time". */
 fun historyView(entries: List<HistoryEntry>, now: Long = System.currentTimeMillis()): Pair<String, List<HistoryEntry>> {
+    val latest = historyDays(entries, now).firstOrNull()?.second ?: return "Heard today" to emptyList()
+    val newest = latest.first().epochMillis
     val day = { ms: Long -> Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate() }
-    val today = entries.filter { day(it.epochMillis) == day(now) }
-    if (today.isNotEmpty()) return "Heard today" to today
-    val last = entries.firstOrNull()?.let { latest -> entries.filter { day(it.epochMillis) == day(latest.epochMillis) } } ?: emptyList()
-    return (if (last.isEmpty()) "Heard today" else "Heard last time") to last
+    return (if (day(newest) == day(now) || now - newest <= SESSION_GAP_MS) "Heard today" else "Heard last time") to latest
 }
 
 /** Row that opens the history page: title, a one-line summary of what is there, and a chevron (recognition over recall). */
