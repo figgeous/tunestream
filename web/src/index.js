@@ -7,6 +7,7 @@
 import { label } from "./label.js";
 
 const SOURCE = "https://github.com/figgeous/tunestream";
+const CONTACT = "thomas.oneill@gmail.com"; // already public on /testers; reports of abusive lists go here, removed with ../takedown.sh
 const MAX_BODY = 100_000;
 const MAX_TUNES = 400; // a long session with misdetections is well over 50
 // The SHARE_WRITES binding (wrangler.toml) stops bursts per network and Cloudflare location; daily() caps a network's writes per day.
@@ -90,7 +91,7 @@ async function remove(req, env, id) {
 async function page(env, id, origin) {
   const row = await env.DB.prepare("SELECT json FROM shares WHERE id = ? AND deleted = 0").bind(id).first();
   if (!row) return html(layout("Not found", "<p>This tune list was removed or never existed.</p>"), 404);
-  return html(render(JSON.parse(row.json), origin), 200);
+  return html(render(JSON.parse(row.json), origin, id), 200);
 }
 
 function parse(raw) {
@@ -125,7 +126,7 @@ const TYPES = {
 };
 const pill = (dance) => dance ? `<span class="pill" style="background:${TYPES[dance][1]}" title="${esc(dance)}">${TYPES[dance][0]}</span>` : `<span class="pill none"></span>`;
 
-export function render({ day, session, tunes }, origin = "") {
+export function render({ day, session, tunes }, origin = "", id = "") {
   const where = session ? `at <a href="https://thesession.org/sessions/${session.id}">${esc(session.name)}</a> · ` : "";
   const rows = tunes.map((t) => {
     const extra = [t.key, t.tempo && `${t.tempo} bpm`].filter(Boolean).join(", ");
@@ -134,7 +135,7 @@ export function render({ day, session, tunes }, origin = "") {
   }).join("\n");
   const n = `${tunes.length} ${tunes.length === 1 ? "tune" : "tunes"}`;
   // The venue is in the title (what a chat link preview shows), so the description doesn't repeat it.
-  return layout(`Tunes heard ${session ? `at ${session.name}, ` : ""}${day}`, `<p class="count">${where}${n}</p>${analysis(tunes)}<ol>${rows}</ol>`, `${n} · identified live with Tunestream`, origin);
+  return layout(`Tunes heard ${session ? `at ${session.name}, ` : ""}${day}`, `<p class="count">${where}${n}</p>${analysis(tunes)}<ol>${rows}</ol>${id ? `<p class="note"><a href="mailto:${CONTACT}?subject=${encodeURIComponent(`Report tune list ${id}`)}">Report this list</a></p>` : ""}`, `${n} · identified live with Tunestream`, origin);
 }
 
 const minutes = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };

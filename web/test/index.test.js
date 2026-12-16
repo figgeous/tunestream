@@ -151,3 +151,9 @@ test("a network gets DAILY writes a day, then 429 until tomorrow", async () => {
   assert.equal((await post("203.0.113.8")).status, 201);
   assert.ok(Object.keys(counts).every((k) => !k.includes("203.0.113")), "the address itself is never stored");
 });
+
+test("share pages link to a report email naming the list", async () => {
+  const { render } = await import("../src/index.js");
+  assert.match(render({ day: "Sun", tunes: [{ t: "21:00", name: "a" }] }, "", "abcDEF2345"), /href="mailto:[^"?]+\?subject=Report%20tune%20list%20abcDEF2345">Report this list</);
+  assert.doesNotMatch(render({ day: "Sun", tunes: [{ t: "21:00", name: "a" }] }), /Report this list/);
+});
