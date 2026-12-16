@@ -117,3 +117,18 @@ test("label sheets: validation bounds answers, page escapes the embedded data", 
   assert.doesNotMatch(page, /<\/script><b>/);
   assert.match(page, /<h1>&lt;t&gt;<\/h1>/);
 });
+
+test("every response carries the security headers, and pages have no inline script for the CSP to block", async () => {
+  const { default: worker, render } = await import("../src/index.js");
+  const { sheetPage } = await import("../src/label.js");
+  const env = { SHARE_WRITES: { limit: async () => ({ success: true }) } };
+  for (const path of ["/privacy", "/nope"]) {
+    const res = await worker.fetch(new Request(`https://x${path}`), env);
+    assert.match(res.headers.get("content-security-policy"), /script-src 'self';/);
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  }
+  const pages = [await (await worker.fetch(new Request("https://x/privacy"), env)).text(),
+    render({ day: "Sun", tunes: [{ t: "21:00", name: "a" }] }),
+    sheetPage("k".repeat(16), "a", { title: "t", span: "s", rows: [] })];
+  for (const page of pages) for (const tag of page.match(/<script[^>]*>/g)) assert.match(tag, /src="\/[a-z-]+\.js"|type="application\/json"/, tag);
+});

@@ -14,8 +14,23 @@ const MAX_TUNES = 400; // a long session with misdetections is well over 50
 const client = (req) => { const ip = req.headers.get("cf-connecting-ip") ?? ""; return ip.includes(":") ? ip.split("::")[0].split(":").slice(0, 4).join(":") : ip; };
 const ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
+// Pages run only this origin's scripts (public/*.js); style attributes carry the chart sizes, hence unsafe-inline for styles.
+const SECURITY = {
+  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin", // label URLs carry LABEL_KEY: other sites get the origin only
+  "strict-transport-security": "max-age=31536000",
+};
+
 export default {
   async fetch(req, env) {
+    const res = await route(req, env);
+    for (const [k, v] of Object.entries(SECURITY)) res.headers.set(k, v);
+    return res;
+  },
+};
+
+async function route(req, env) {
     const url = new URL(req.url);
     const m = url.pathname.match(/^\/(?:(api\/shares)|(s))(?:\/([A-Za-z0-9]{10}))?\/?$/);
     try {
@@ -34,8 +49,7 @@ export default {
       console.log(`${req.method} ${url.pathname} -> ${e.status ?? 500} ${e.message}`);
       return text(e.status ? e.message : "Server error", e.status ?? 500);
     }
-  },
-};
+}
 
 async function create(req, env, origin) {
   const raw = await req.text();
@@ -266,16 +280,7 @@ li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.t{c
 small{color:var(--muted)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}footer{margin-top:24px;color:var(--muted);font-size:14px;display:flex;gap:10px;align-items:flex-start}footer .mark{flex:none;width:18px;height:18px;fill:var(--muted);stroke:var(--muted);margin-top:2px}
 </style></head><body><a class="brand" href="/">${MARK}<span>Tunestream</span></a><h1>${esc(title)}</h1>${body}<footer>${MARK}<span>Identified live with Tunestream · testing on Android, ask for an invite · contains information from <a href="https://thesession.org">The Session</a>, which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a> · <a href="/credits">Credits</a></span></footer>
 <div id="pop" hidden></div>
-<script>
-const pop = document.getElementById("pop");
-const show = (t, e) => { pop.textContent = t.dataset.tip; pop.hidden = false;
-  const w = pop.offsetWidth, x = Math.min(e.pageX + 12, document.documentElement.scrollWidth - w - 8);
-  pop.style.left = x + "px"; pop.style.top = (e.pageY - pop.offsetHeight - 10) + "px"; };
-document.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-tip]"); if (t && matchMedia("(hover: hover)").matches) show(t, e); });
-document.addEventListener("mousemove", (e) => { if (!pop.hidden && e.target.closest("[data-tip]") && matchMedia("(hover: hover)").matches) show(e.target.closest("[data-tip]"), e); });
-document.addEventListener("mouseout", (e) => { if (matchMedia("(hover: hover)").matches && e.target.closest("[data-tip]")) pop.hidden = true; });
-document.addEventListener("click", (e) => { const t = e.target.closest("[data-tip]"); if (t) show(t, e); else pop.hidden = true; });
-</script></body></html>`;
+<script src="/tips.js"></script></body></html>`;
 }
 
 function landing() {
