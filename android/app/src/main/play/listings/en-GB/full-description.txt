@@ -1,0 +1,15 @@
+Tunestream listens at a traditional music session and names each tune as it is played.
+
+Put the phone on the table, tap Listen, and the tune names appear as the musicians move through a set: reels, jigs, hornpipes, polkas, slides and more, with the key, the tempo and the type of tune.
+
+• Works live, from the phone's microphone, in a noisy pub.
+• Everything is analysed on the phone. Nothing is recorded, and no audio ever leaves the device.
+• Keeps a history of the tunes you heard, day by day.
+• Share a night's tune list as a link, tagged with the session from thesession.org if you like. Friends can open it in any browser, and the page shows the mix of tune types, keys and tempos.
+• Keeps listening with the screen off, so you can put the phone away.
+
+Tune names and settings come from The Session (thesession.org), made available under the Open Database License. Tune matching builds on FolkFriend by Tom Wyllie.
+
+Tunestream is free software under the GNU General Public License, version 3. Source code: https://github.com/figgeous/tunestream
+
+No account, no adverts, no tracking.

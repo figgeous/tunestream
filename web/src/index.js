@@ -309,7 +309,7 @@ function credits() {
 
 function privacy() {
   return layout("Privacy policy", `<p>Tunestream listens to the microphone to identify traditional tunes. The audio is analysed on the phone and is never recorded, stored or sent anywhere.</p>
-<p>The app keeps a history of identified tunes on the phone. When you choose to share a list, the tune names, times and keys in that list are sent to this server and published at a link that anyone who has it can open. Nothing else is sent: no account, no location, no device identifiers. A shared list can be removed by the app that created it.</p>
+<p>The app keeps a history of identified tunes on the phone. When you choose to share a list, the tune names, times and keys in that list are sent to this server and published at a link that anyone who has it can open. Nothing else is sent: no account, no location, no device identifiers. To have a shared list removed, use the <b>Report this list</b> link on its page or email <a href="mailto:${CONTACT}">${CONTACT}</a> with the link.</p>
 <p>To stop one network flooding the server, it counts how many lists each network shares in a day. It keeps a one-way hash of your network address and the date, never the address itself, and deletes the count when the day is over.</p>
 <p>When sharing, you can tag the list with a session from thesession.org. To offer nearby sessions the app sends your approximate location (if you allow it) or your search text to thesession.org. Your location is not sent to this server and is not stored; only the session you pick is published with the list.</p>
 <p>No analytics or advertising libraries are used.</p>`);
