@@ -13,7 +13,7 @@ let
   sdk = "${android.androidsdk}/libexec/android-sdk";
 in
 pkgs.mkShell {
-  packages = with pkgs; [ rustup cargo-ndk ffmpeg pkg-config openssl jdk17 gradle android.androidsdk python3 ];
+  packages = with pkgs; [ rustup cargo-ndk ffmpeg pkg-config openssl jdk17 gradle android.androidsdk python3 gitleaks ];
   ANDROID_HOME = sdk;
   ANDROID_SDK_ROOT = sdk;
   ANDROID_NDK_HOME = "${sdk}/ndk/27.2.12479018";
