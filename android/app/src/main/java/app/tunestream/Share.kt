@@ -98,6 +98,25 @@ object Share {
         url
     }
 
+    /** Whether this day has a page on the server that this phone can edit or remove. */
+    fun isShared(context: Context, entries: List<HistoryEntry>): Boolean =
+        context.getSharedPreferences("shares", Context.MODE_PRIVATE).contains(entries.minOf { it.epochMillis }.toString())
+
+    /** Takes the day's page down; true when it is gone (removed now, or already missing on the server). */
+    suspend fun unshare(context: Context, entries: List<HistoryEntry>): Boolean = withContext(Dispatchers.IO) {
+        val prefs = context.getSharedPreferences("shares", Context.MODE_PRIVATE)
+        val session = entries.minOf { it.epochMillis }.toString()
+        val (id, token) = prefs.getString(session, null)?.split(' ') ?: return@withContext true
+        val code = runCatching {
+            val c = URL("$SERVER/api/shares/$id").openConnection() as HttpURLConnection
+            c.connectTimeout = 15000; c.readTimeout = 15000
+            c.requestMethod = "DELETE"
+            c.setRequestProperty("Authorization", "Bearer $token")
+            c.responseCode
+        }.getOrDefault(0)
+        (code == 200 || code == 404).also { gone -> if (gone) prefs.edit().remove(session).apply() }
+    }
+
     /** Response code (0 when the request never got an answer) and the url from a 2xx JSON reply. */
     private fun request(method: String, url: String, payload: String, token: String? = null, onRefused: (String) -> Unit = {}, onReply: (JSONObject) -> Unit = {}): Pair<Int, String?> = runCatching {
         val c = URL(url).openConnection() as HttpURLConnection

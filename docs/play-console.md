@@ -25,7 +25,7 @@ Audio never leaves the phone, so it is **not** collected. Play's own crash repor
 
 Does the app collect or share any of the required user data types? **Yes.**
 Is all of the user data collected by your app encrypted in transit? **Yes** (HTTPS only, to this server and to thesession.org).
-Do you provide a way for users to request that their data is deleted? **Yes**: the Report link on a shared page, or email (privacy page).
+Do you provide a way for users to request that their data is deleted? **Yes**: Remove the shared link in the app, the Report link on a shared page, or email (privacy page).
 
 | Data type | Collected | Shared | Ephemeral | Required | Purpose |
 |-----------|-----------|--------|-----------|----------|---------|

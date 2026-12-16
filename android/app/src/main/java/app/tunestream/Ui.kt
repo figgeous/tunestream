@@ -443,7 +443,12 @@ fun HistoryScreen(all: List<HistoryEntry>, onBack: () -> Unit, onClearDay: (List
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     sharing?.let { (label, entries) ->
-        SessionPicker(Share.savedVenue(context, entries), onDismiss = { sharing = null }) { venue ->
+        val unshare = {
+            sharing = null
+            scope.launch { Toast.makeText(context, if (Share.unshare(context, entries)) "Link removed" else "Could not remove the link, try again later", Toast.LENGTH_SHORT).show() }
+            Unit
+        }
+        SessionPicker(Share.savedVenue(context, entries), onDismiss = { sharing = null }, onUnshare = unshare.takeIf { Share.isShared(context, entries) }) { venue ->
             sharing = null
             scope.launch {
                 var refused: String? = null
@@ -530,7 +535,7 @@ fun HistoryScreen(all: List<HistoryEntry>, onBack: () -> Unit, onClearDay: (List
 
 /** Asks which thesession.org session the list was heard at before sharing; onPick(null) shares without one. */
 @Composable
-private fun SessionPicker(saved: Venue?, onDismiss: () -> Unit, onPick: (Venue?) -> Unit) {
+private fun SessionPicker(saved: Venue?, onDismiss: () -> Unit, onUnshare: (() -> Unit)? = null, onPick: (Venue?) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
@@ -564,6 +569,10 @@ private fun SessionPicker(saved: Venue?, onDismiss: () -> Unit, onPick: (Venue?)
                 }
                 TextButton(onClick = { uriHandler.openUri("https://thesession.org/sessions/new") }, contentPadding = ButtonDefaults.TextButtonContentPadding) {
                     Text("Not listed? Add it on thesession.org", style = MaterialTheme.typography.labelMedium, color = Primary)
+                }
+                // Only for a day this phone shared before: takes the page down, so the link sent earlier stops working.
+                if (onUnshare != null) TextButton(onClick = onUnshare, contentPadding = ButtonDefaults.TextButtonContentPadding) {
+                    Text("Remove the shared link", style = MaterialTheme.typography.labelMedium, color = Destructive)
                 }
             }
         },
