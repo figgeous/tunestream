@@ -10,13 +10,17 @@ android {
     namespace = "app.tunestream"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
+    ndkVersion = "27.2.12479018" // the NDK from the Nix shell; AGP needs it to extract symbols from the staged .so files
     defaultConfig {
         applicationId = "app.tunestream.android" // app.tunestream is burnt: a deleted Play app keeps its package name forever
         minSdk = 26
         targetSdk = 36
         versionCode = 1000 + gitCommitCount() // history was squashed for the public repo at count 100; Play rejects a number it has seen
         versionName = "0.1+" + gitShortHash()
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+            debugSymbolLevel = "SYMBOL_TABLE" // Play symbolicates native crashes from BUNDLE-METADATA/...debugsymbols
+        }
     }
     // Native libs and the 35 MB tune index are staged by ../sync-native.sh, not committed.
     sourceSets["main"].jniLibs.srcDirs("staged/jniLibs")
@@ -30,7 +34,8 @@ android {
         keyPassword = storePassword
     }
     buildTypes { release {
-        isMinifyEnabled = false // ponytail: R8 off until JNI/reflection use is checked
+        isMinifyEnabled = true // JNI is only Detector's external funs, which the default rules keep by name; no reflection
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         signingConfig = signingConfigs.findByName("upload")
     } }
     buildFeatures {
