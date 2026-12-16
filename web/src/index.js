@@ -9,7 +9,8 @@ import { label } from "./label.js";
 const SOURCE = "https://github.com/figgeous/tunestream";
 const MAX_BODY = 100_000;
 const MAX_TUNES = 400; // a long session with misdetections is well over 50
-// ponytail: the SHARE_WRITES binding (wrangler.toml) only stops bursts, per network and per Cloudflare location; a daily cap needs a count in D1
+// The SHARE_WRITES binding (wrangler.toml) stops bursts per network and Cloudflare location; daily() caps a network's writes per day.
+const DAILY = 300; // shares and edits per network per day: a pub full of phones behind one address stays well under
 // An IPv6 client owns a whole /64, so the key is that prefix rather than the address.
 const client = (req) => { const ip = req.headers.get("cf-connecting-ip") ?? ""; return ip.includes(":") ? ip.split("::")[0].split(":").slice(0, 4).join(":") : ip; };
 const ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -52,6 +53,7 @@ async function route(req, env) {
 }
 
 async function create(req, env, origin) {
+  await daily(req, env);
   const raw = await req.text();
   if (raw.length > MAX_BODY) throw fail(413, "Too large");
   const share = validate(parse(raw));
@@ -62,11 +64,22 @@ async function create(req, env, origin) {
 }
 
 async function replace(req, env, origin, id) {
+  await daily(req, env);
   const raw = await req.text();
   if (raw.length > MAX_BODY) throw fail(413, "Too large");
   const share = validate(parse(raw));
   const r = await env.DB.prepare("UPDATE shares SET json = ? WHERE id = ? AND token = ? AND deleted = 0").bind(JSON.stringify(share), id, await sha256(bearer(req))).run();
   return r.meta.changes ? json({ url: `${origin}/s/${id}` }, 200) : text("Not found", 404);
+}
+
+/** Counts a write against the network's daily cap. Only today's rows exist, keyed by a hash of the day and the network. */
+async function daily(req, env) {
+  const day = new Date().toISOString().slice(0, 10);
+  const [, row] = await env.DB.batch([
+    env.DB.prepare("DELETE FROM share_writes WHERE day < ?").bind(day),
+    env.DB.prepare("INSERT INTO share_writes (day, net, n) VALUES (?, ?, 1) ON CONFLICT (day, net) DO UPDATE SET n = n + 1 RETURNING n").bind(day, await sha256(day + client(req))),
+  ]);
+  if (row.results[0].n > DAILY) throw fail(429, "Too many shares from this network today, try again tomorrow");
 }
 
 async function remove(req, env, id) {
@@ -296,6 +309,7 @@ function credits() {
 function privacy() {
   return layout("Privacy policy", `<p>Tunestream listens to the microphone to identify traditional tunes. The audio is analysed on the phone and is never recorded, stored or sent anywhere.</p>
 <p>The app keeps a history of identified tunes on the phone. When you choose to share a list, the tune names, times and keys in that list are sent to this server and published at a link that anyone who has it can open. Nothing else is sent: no account, no location, no device identifiers. A shared list can be removed by the app that created it.</p>
+<p>To stop one network flooding the server, it counts how many lists each network shares in a day. It keeps a one-way hash of your network address and the date, never the address itself, and deletes the count when the day is over.</p>
 <p>When sharing, you can tag the list with a session from thesession.org. To offer nearby sessions the app sends your approximate location (if you allow it) or your search text to thesession.org. Your location is not sent to this server and is not stored; only the session you pick is published with the list.</p>
 <p>No analytics or advertising libraries are used.</p>`);
 }

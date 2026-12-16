@@ -81,7 +81,8 @@ test("PUT replaces the list for the right token only", async () => {
   const { default: worker } = await import("../src/index.js");
   const rows = {};
   const hits = {}, limit = async ({ key }) => ({ success: (hits[key] = (hits[key] ?? 0) + 1) <= 3 });
-  const env = { SHARE_WRITES: { limit }, DB: { prepare: (sql) => ({ bind: (...a) => ({
+  const writes = {}, batch = async ([, count]) => [{}, { results: [{ n: (writes[count.net] = (writes[count.net] ?? 0) + 1) }] }];
+  const env = { SHARE_WRITES: { limit }, DB: { batch, prepare: (sql) => ({ bind: (...a) => ({ net: a[1],
     run: async () => {
       if (sql.startsWith("INSERT")) { rows[a[0]] = { token: a[2], json: a[3] }; return { meta: { changes: 1 } }; }
       const ok = rows[a[1]]?.token === a[2]; if (ok) rows[a[1]].json = a[0]; return { meta: { changes: ok ? 1 : 0 } };
@@ -133,4 +134,20 @@ test("every response carries the security headers, and pages have no inline scri
     render({ day: "Sun", tunes: [{ t: "21:00", name: "a" }] }),
     sheetPage("k".repeat(16), "a", { title: "t", span: "s", rows: [] })];
   for (const page of pages) for (const tag of page.match(/<script[^>]*>/g)) assert.match(tag, /src="\/[a-z-]+\.js"|type="application\/json"/, tag);
+});
+
+test("a network gets DAILY writes a day, then 429 until tomorrow", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const counts = {};
+  const env = { SHARE_WRITES: { limit: async () => ({ success: true }) }, DB: {
+    batch: async ([, count]) => [{}, { results: [{ n: (counts[count.args.join()] = (counts[count.args.join()] ?? 0) + 1) }] }],
+    prepare: () => ({ bind: (...args) => ({ args, run: async () => ({ meta: { changes: 1 } }) }) }),
+  } };
+  const post = (ip) => worker.fetch(new Request("https://x/api/shares", { method: "POST", body: JSON.stringify({ day: "Sun", tunes: [{ t: "21:00", name: "a" }] }), headers: { "cf-connecting-ip": ip } }), env);
+  for (let i = 0; i < 300; i++) assert.equal((await post("203.0.113.7")).status, 201);
+  const refused = await post("203.0.113.7");
+  assert.equal(refused.status, 429);
+  assert.match(await refused.text(), /today/);
+  assert.equal((await post("203.0.113.8")).status, 201);
+  assert.ok(Object.keys(counts).every((k) => !k.includes("203.0.113")), "the address itself is never stored");
 });
